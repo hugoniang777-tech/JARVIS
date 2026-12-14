@@ -68,7 +68,14 @@ function speak() {
 msg.rate = 0.88;
 msg.pitch = 0.72;
 msg.volume = 1;
-  speechSynthesis.speak(msg);
+ const voices = speechSynthesis.getVoices();
+const maleVoice = voices.find(v =>
+  /male|masculino|hombre/i.test(v.name)
+);
+
+if (maleVoice) {
+  msg.voice = maleVoice;
+} speechSynthesis.speak(msg);
 }
 function listen() {
   const Speech = window.SpeechRecognition ||
