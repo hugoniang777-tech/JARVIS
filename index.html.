@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS - Infinity Studios</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #030914;
+  color: #43caff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px 10px;
+  letter-spacing: 5px;
+  border-bottom: 1px solid #12618c;
+}
+h1 { font-size: 35px; margin: 10px; }
+small { color: #7caac4; }
+.core {
+  width: 190px;
+  height: 190px;
+  border: 3px solid #32baff;
+  border-radius: 50%;
+  margin: 65px auto 30px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 30px #087cb8, inset 0 0 30px #087cb8;
+  animation: pulse 2s infinite;
+}
+.core span { font-size: 65px; }
+@keyframes pulse {
+  50% { box-shadow: 0 0 55px #19aaff, inset 0 0 45px #087cb8; }
+}
+button {
+  background: #087cb8;
+  color: white;
+  border: 1px solid #54caff;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 10px;
+}
+#status { margin: 25px; color: #b6eaff; }
+footer { margin-top: 65px; color: #517b94; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>J.A.R.V.I.S.</h1>
+  <small>INFINITY STUDIOS · AI SYSTEM</small>
+</header>
+<div class="core"><span>◈</span></div>
+<h2>BUENAS NOCHES, SEÑOR.</h2>
+<p id="status">Sistemas preparados.</p>
+<button onclick="speak()">ACTIVAR JARVIS</button>
+<button onclick="listen()">HABLAR</button>
+<footer>JARVIS SYSTEMS · VERSION 1.0</footer>
+<script>
+function speak() {
+  let msg = new SpeechSynthesisUtterance(
+    "Buenas noches, señor. JARVIS está a su servicio."
+  );
+  msg.lang = "es-ES";
+  speechSynthesis.speak(msg);
+}
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+  if (!Speech) {
+    document.getElementById("status").textContent =
+      "Reconocimiento de voz no disponible en este navegador.";
+    return;
+  }
+  const recognition = new Speech();
+  recognition.lang = "es-ES";
+  recognition.onresult = e => {
+    document.getElementById("status").textContent =
+      "Le he escuchado: " + e.results[0][0].transcript;
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
