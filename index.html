@@ -65,6 +65,18 @@ function speak() {
     "Buenas noches, señor. JARVIS está a su servicio."
   );
   msg.lang = "es-ES";
+const voces = speechSynthesis.getVoices();
+
+const masculina = voces.find(v =>
+  /male|masculino|hombre/i.test(v.name)
+);
+
+if (masculina) {
+  msg.voice = masculina;
+}
+msg.rate = 0.88;
+msg.pitch = 0.65;
+msg.volume = 1;
 msg.rate = 0.88;
 msg.pitch = 0.72;
 msg.volume = 1;
