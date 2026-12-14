@@ -65,6 +65,9 @@ function speak() {
     "Buenas noches, señor. JARVIS está a su servicio."
   );
   msg.lang = "es-ES";
+msg.rate = 0.88;
+msg.pitch = 0.72;
+msg.volume = 1;
   speechSynthesis.speak(msg);
 }
 function listen() {
