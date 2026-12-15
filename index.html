@@ -61,6 +61,29 @@ footer { margin-top: 65px; color: #517b94; font-size: 12px; }
 <footer>JARVIS SYSTEMS · VERSION 1.0</footer>
 <script>
 function speak() {
+async function preguntarJarvis(pregunta) {
+  try {
+    const respuesta = await fetch("jarvis.hugoniang777.workers.dev", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: pregunta })
+    });
+
+    const datos = await respuesta.json();
+
+    if (datos.answer) {
+      const voz = new SpeechSynthesisUtterance(datos.answer);
+      voz.lang = "es-ES";
+      voz.rate = 0.88;
+      voz.pitch = 0.65;
+      speechSynthesis.speak(voz);
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
   let msg = new SpeechSynthesisUtterance(
     "Buenas noches, señor. JARVIS está a su servicio."
   );
