@@ -123,6 +123,7 @@ function listen() {
   const recognition = new Speech();
   recognition.lang = "es-ES";
   recognition.onresult = e => {
+preguntarJarvis(e.results[0][0].transcript);
     document.getElementById("status").textContent =
       "Le he escuchado: " + e.results[0][0].transcript;
   };
